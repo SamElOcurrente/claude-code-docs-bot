@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__docs__search_docs",
+      "mcp__docs__read_doc",
+      "mcp__docs__list_docs",
+      "Agent",
+      "Task"
+    ],
+    "deny": ["Bash", "Write", "Edit", "WebFetch", "WebSearch"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit.py\"" }]
+      }
+    ]
+  }
+}

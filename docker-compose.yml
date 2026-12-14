@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      DOCS_DIR: /docs
+    volumes:
+      - ${DOCS_DIR:-./docs}:/docs:ro
+      - bot-data:/app/data
+      - claude-home:/home/bot/.claude
+    restart: unless-stopped
+
+volumes:
+  bot-data:
+  claude-home:
